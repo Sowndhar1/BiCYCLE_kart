@@ -1,0 +1,16 @@
+const express = require('express');
+const router = express.Router();
+const orderController = require('../controllers/orderController');
+
+// Create order
+router.post('/', orderController.createOrder);
+// Get all orders for a user
+router.get('/user/:userId', orderController.getUserOrders);
+// Get single order by ID
+router.get('/:id', orderController.getOrderById);
+// Update order status
+router.put('/:id/status', orderController.updateOrderStatus);
+// Delete order
+router.delete('/:id', orderController.deleteOrder);
+
+module.exports = router; 
